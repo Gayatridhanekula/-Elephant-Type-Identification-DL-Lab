@@ -1,10 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset &amp; EDA • Deep Learning Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-$END$
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🐘</div>
+            <div>
+                <div class="brand-title-row">
+                    <h1>Elephant Type Identification</h1>
+                    <span class="pill-badge">Deep Learning Lab &amp; Classification Dashboard</span>
+                </div>
+                <p class="brand-sub">Perceptron (AND / OR) • MLP (XOR) • Dataset EDA • ANN • CNN • RNN • MNIST • ResNet</p>
+            </div>
+        </div>
+        <div class="status-group">
+            <div class="status-pill"><span class="dot"></span> Dataset EDA</div>
+            <div class="status-pill">{{ stats.total_count if stats is defined else 841 }} Images</div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="nav-section">
+                <div class="nav-label">WORKSPACE</div>
+                <a href="/" class="nav-item"><div class="nav-item-left"><div class="nav-icon">⌂</div><div><div class="nav-title">Home</div><div class="nav-desc">All Project Pages</div></div></div><span class="nav-tag">ALL</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">PERCEPTRON &amp; MLP</div>
+                <a href="/lab/and" class="nav-item"><div class="nav-item-left"><div class="nav-icon">01</div><div><div class="nav-title">and_perceptron.py</div><div class="nav-desc">Simple AND Gate</div></div></div><span class="nav-tag">AND</span></a>
+                <a href="/lab/or" class="nav-item"><div class="nav-item-left"><div class="nav-icon">⊙</div><div><div class="nav-title">or_perceptron.py</div><div class="nav-desc">Simple OR Gate</div></div></div><span class="nav-tag">OR</span></a>
+                <a href="/lab/xor" class="nav-item"><div class="nav-item-left"><div class="nav-icon">⚙</div><div><div class="nav-title">xor_mlp.py</div><div class="nav-desc">MLP XOR Gate</div></div></div><span class="nav-tag">XOR</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">DATASET</div>
+                <a href="/explore" class="nav-item active"><div class="nav-item-left"><div class="nav-icon">🗄</div><div><div class="nav-title">Load Dataset</div><div class="nav-desc">Elephant Classification</div></div></div><span class="nav-tag green">{{ stats.total_count if stats is defined else 841 }}</span></a>
+                <a href="/explore" class="nav-item active"><div class="nav-item-left"><div class="nav-icon">📊</div><div><div class="nav-title">EDA</div><div class="nav-desc">Exploratory Analysis</div></div></div><span class="nav-tag">Stats</span></a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">DEEP LEARNING MODELS</div>
+                <a href="/models/ann" class="nav-item"><div class="nav-item-left"><div class="nav-icon">🕸</div><div><div class="nav-title">ANN</div><div class="nav-desc">Feedforward Network</div></div></div><span class="nav-tag">ANN</span></a>
+                <a href="/models/cnn" class="nav-item"><div class="nav-item-left"><div class="nav-icon">🧠</div><div><div class="nav-title">CNN</div><div class="nav-desc">Convolutional Net</div></div></div><span class="nav-tag">CNN</span></a>
+                <a href="/models/rnn" class="nav-item"><div class="nav-item-left"><div class="nav-icon">🔁</div><div><div class="nav-title">RNN</div><div class="nav-desc">Sequence Model</div></div></div><span class="nav-tag">RNN</span></a>
+                <a href="/models/mnist" class="nav-item"><div class="nav-item-left"><div class="nav-icon">🔢</div><div><div class="nav-title">MNIST</div><div class="nav-desc">Digit Classifier</div></div></div><span class="nav-tag">MNIST</span></a>
+                <a href="/models/resnet" class="nav-item"><div class="nav-item-left"><div class="nav-icon">🏗</div><div><div class="nav-title">ResNet</div><div class="nav-desc">Residual Network</div></div></div><span class="nav-tag">RESNET</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="breadcrumb">DATASET &amp; EXPLORATORY ANALYSIS / EDA</div>
+            <div class="page-header">
+                <div>
+                    <h2>Dataset Distribution &amp; Training Metrics</h2>
+                    <p>80/20 Train-Validation split across African and Asian elephant classes.</p>
+                </div>
+                <div class="ready-badge"><span class="dot"></span> 841 Verified Images</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="module-kicker">TOTAL DATASET</span>
+                    <h3>{{ stats.total_count if stats is defined else 841 }}</h3>
+                    <p class="muted-text">673 Training • 168 Validation</p>
+                </div>
+                <div class="stat-card">
+                    <span class="module-kicker">AFRICAN ELEPHANTS</span>
+                    <h3 style="color:#a78bfa;">{{ stats.african_count if stats is defined else 421 }}</h3>
+                    <p class="muted-text">Class 0 • Loxodonta africana</p>
+                </div>
+                <div class="stat-card">
+                    <span class="module-kicker">ASIAN ELEPHANTS</span>
+                    <h3 style="color:#34d399;">{{ stats.asian_count if stats is defined else 420 }}</h3>
+                    <p class="muted-text">Class 1 • Elephas maximus</p>
+                </div>
+            </div>
+
+            <section class="classifier-panel">
+                <div class="panel-header">
+                    <div>
+                        <span class="module-kicker">CNN TRAINING CURVE</span>
+                        <h3>Training vs. Validation Accuracy (5 Epochs)</h3>
+                    </div>
+                </div>
+                <img src="{{ url_for('static', filename='charts/accuracy.png') }}" alt="Training Accuracy Chart" style="max-width:100%; border-radius:12px; border:1px solid #2e3454;">
+            </section>
+        </main>
+    </div>
 </body>
 </html>
+
+

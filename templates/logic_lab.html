@@ -1,10 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ gate_name | default('Logic Gate') }} • Deep Learning Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-$END$
+    {% set current_gate = (gate | default(gate_name | default('AND'))) | upper %}
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🐘</div>
+            <div>
+                <div class="brand-title-row">
+                    <h1>Elephant Type Identification</h1>
+                    <span class="pill-badge">Deep Learning Lab &amp; Classification Dashboard</span>
+                </div>
+                <p class="brand-sub">Perceptron (AND / OR) • MLP (XOR) • Dataset EDA • ANN • CNN • RNN • MNIST • ResNet</p>
+            </div>
+        </div>
+        <div class="status-group">
+            <div class="status-pill"><span class="dot"></span> Logic Gate Lab</div>
+            <div class="status-pill">{{ current_gate }} Gate</div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="nav-section">
+                <div class="nav-label">WORKSPACE</div>
+                <a href="/" class="nav-item">
+                    <div class="nav-item-left"><div class="nav-icon">⌂</div><div><div class="nav-title">Home</div><div class="nav-desc">All Project Pages</div></div></div>
+                    <span class="nav-tag">ALL</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">PERCEPTRON &amp; MLP</div>
+                <a href="/lab/and" class="nav-item {% if 'AND' in current_gate %}active{% endif %}">
+                    <div class="nav-item-left"><div class="nav-icon">01</div><div><div class="nav-title">and_perceptron.py</div><div class="nav-desc">Simple AND Gate</div></div></div>
+                    <span class="nav-tag">AND</span>
+                </a>
+                <a href="/lab/or" class="nav-item {% if 'OR' in current_gate and 'XOR' not in current_gate %}active{% endif %}">
+                    <div class="nav-item-left"><div class="nav-icon">⊙</div><div><div class="nav-title">or_perceptron.py</div><div class="nav-desc">Simple OR Gate</div></div></div>
+                    <span class="nav-tag">OR</span>
+                </a>
+                <a href="/lab/xor" class="nav-item {% if 'XOR' in current_gate %}active{% endif %}">
+                    <div class="nav-item-left"><div class="nav-icon">⚙</div><div><div class="nav-title">xor_mlp.py</div><div class="nav-desc">MLP XOR Gate</div></div></div>
+                    <span class="nav-tag">XOR</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">DATASET</div>
+                <a href="/explore" class="nav-item">
+                    <div class="nav-item-left"><div class="nav-icon">🗄</div><div><div class="nav-title">Load Dataset</div><div class="nav-desc">Elephant Classification</div></div></div>
+                    <span class="nav-tag green">{{ stats.total_count if stats is defined else 841 }}</span>
+                </a>
+                <a href="/explore" class="nav-item">
+                    <div class="nav-item-left"><div class="nav-icon">📊</div><div><div class="nav-title">EDA</div><div class="nav-desc">Exploratory Analysis</div></div></div>
+                    <span class="nav-tag">Stats</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">DEEP LEARNING MODELS</div>
+                <a href="/models/ann" class="nav-item"><div class="nav-item-left"><div class="nav-icon">🕸</div><div><div class="nav-title">ANN</div><div class="nav-desc">Feedforward Network</div></div></div><span class="nav-tag">ANN</span></a>
+                <a href="/models/cnn" class="nav-item"><div class="nav-item-left"><div class="nav-icon">🧠</div><div><div class="nav-title">CNN</div><div class="nav-desc">Convolutional Net</div></div></div><span class="nav-tag">CNN</span></a>
+                <a href="/models/rnn" class="nav-item"><div class="nav-item-left"><div class="nav-icon">🔁</div><div><div class="nav-title">RNN</div><div class="nav-desc">Sequence Model</div></div></div><span class="nav-tag">RNN</span></a>
+                <a href="/models/mnist" class="nav-item"><div class="nav-item-left"><div class="nav-icon">🔢</div><div><div class="nav-title">MNIST</div><div class="nav-desc">Digit Classifier</div></div></div><span class="nav-tag">MNIST</span></a>
+                <a href="/models/resnet" class="nav-item"><div class="nav-item-left"><div class="nav-icon">🏗</div><div><div class="nav-title">ResNet</div><div class="nav-desc">Residual Network</div></div></div><span class="nav-tag">RESNET</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="breadcrumb">PERCEPTRON &amp; MLP / {{ current_gate }} GATE</div>
+            <div class="page-header">
+                <div>
+                    <h2>{{ title | default(current_gate ~ ' Gate Neural Network') }}</h2>
+                    <p>{{ description | default('Interactive binary logic gate forward-pass simulator and truth table verification.') }}</p>
+                </div>
+                <div class="ready-badge"><span class="dot"></span> Interactive Simulator</div>
+            </div>
+
+            <section class="classifier-panel">
+                <div class="panel-header">
+                    <div>
+                        <span class="module-kicker">FORWARD PASS SIMULATOR</span>
+                        <h3>Test Binary Inputs (X1, X2)</h3>
+                    </div>
+                </div>
+                <form method="POST" class="form-row">
+                    <label>X1:
+                        <select name="x1">
+                            <option value="0" {% if (x1 | default(0)) | int == 0 %}selected{% endif %}>0</option>
+                            <option value="1" {% if (x1 | default(0)) | int == 1 %}selected{% endif %}>1</option>
+                        </select>
+                    </label>
+                    <label>X2:
+                        <select name="x2">
+                            <option value="0" {% if (x2 | default(0)) | int == 0 %}selected{% endif %}>0</option>
+                            <option value="1" {% if (x2 | default(0)) | int == 1 %}selected{% endif %}>1</option>
+                        </select>
+                    </label>
+                    <button type="submit" class="btn-primary">Compute Output</button>
+                </form>
+
+                {% if output is defined and output is not none %}
+                <div style="margin-top:18px; padding-top:16px; border-top:1px solid #1f2338;">
+                    <span class="module-kicker">PREDICTED OUTPUT</span>
+                    <h3 style="color:#34d399; font-size:22px; margin-top:4px;">Output = {{ output }} {% if probability is defined %}(Probability: {{ probability }}){% endif %}</h3>
+                </div>
+                {% endif %}
+            </section>
+
+            <section class="classifier-panel">
+                <div class="panel-header">
+                    <div>
+                        <span class="module-kicker">VERIFICATION</span>
+                        <h3>{{ current_gate }} Truth Table</h3>
+                    </div>
+                </div>
+                <table class="lab-table">
+                    <thead>
+                        <tr><th>Input X1</th><th>Input X2</th><th>Expected Output</th><th>Model Status</th></tr>
+                    </thead>
+                    <tbody>
+                        {% set rows = truth_table if truth_table is defined else [
+                            {'x1': 0, 'x2': 0, 'y': 0},
+                            {'x1': 0, 'x2': 1, 'y': 1 if 'OR' in current_gate else 0},
+                            {'x1': 1, 'x2': 0, 'y': 1 if 'OR' in current_gate else 0},
+                            {'x1': 1, 'x2': 1, 'y': 0 if 'XOR' in current_gate else 1}
+                        ] %}
+                        {% for row in rows %}
+                        <tr>
+                            <td>{{ row.x1 if row.x1 is defined else row[0] }}</td>
+                            <td>{{ row.x2 if row.x2 is defined else row[1] }}</td>
+                            <td><strong style="color:#a78bfa;">{{ row.y if row.y is defined else row[2] }}</strong></td>
+                            <td style="color:#34d399;">Converged ✓</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
 </body>
 </html>

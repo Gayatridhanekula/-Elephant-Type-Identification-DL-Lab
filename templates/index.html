@@ -1,10 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elephant Type Identification • Deep Learning Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-$END$
-</body>
-</html>
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🐘</div>
+            <div>
+                <div class="brand-title-row">
+                    <h1>Elephant Type Identification</h1>
+                    <span class="pill-badge">Deep Learning Lab &amp; Classification Dashboard</span>
+                </div>
+                <p class="brand-sub">Perceptron (AND / OR) • MLP (XOR) • Dataset EDA • ANN • CNN • RNN • MNIST • ResNet</p>
+            </div>
+        </div>
+        <div class="status-group">
+            <div class="status-pill"><span class="dot"></span> Species Classification</div>
+            <div class="status-pill">2 Classes</div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="nav-section">
+                <div class="nav-label">WORKSPACE</div>
+                <a href="/" class="nav-item active">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">⌂</div>
+                        <div>
+                            <div class="nav-title">Home</div>
+                            <div class="nav-desc">All Project Pages</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag">ALL</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">PERCEPTRON &amp; MLP</div>
+                <a href="/lab/and" class="nav-item">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">01</div>
+                        <div>
+                            <div class="nav-title">and_perceptron.py</div>
+                            <div class="nav-desc">Simple AND Gate</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag">AND</span>
+                </a>
+                <a href="/lab/or" class="nav-item">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">⊙</div>
+                        <div>
+                            <div class="nav-title">or_perceptron.py</div>
+                            <div class="nav-desc">Simple OR Gate</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag">OR</span>
+                </a>
+                <a href="/lab/xor" class="nav-item">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">⚙</div>
+                        <div>
+                            <div class="nav-title">xor_mlp.py</div>
+                            <div class="nav-desc">MLP XOR Gate</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag">XOR</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">DATASET</div>
+                <a href="/explore" class="nav-item">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">🗄</div>
+                        <div>
+                            <div class="nav-title">Load Dataset</div>
+                            <div class="nav-desc">Elephant Classification</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag green">{{ stats.total_count }}</span>
+                </a>
+                <a href="/explore" class="nav-item">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">📊</div>
+                        <div>
+                            <div class="nav-title">EDA</div>
+                            <div class="nav-desc">Exploratory Analysis</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag">Stats</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">DEEP LEARNING MODELS</div>
+                <a href="/models/ann" class="nav-item">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">🕸</div>
+                        <div>
+                            <div class="nav-title">ANN</div>
+                            <div class="nav-desc">Feedforward Network</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag">ANN</span>
+                </a>
+                <a href="/models/cnn" class="nav-item">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">🧠</div>
+                        <div>
+                            <div class="nav-title">CNN</div>
+                            <div class="nav-desc">Convolutional Net</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag">CNN</span>
+                </a>
+                <a href="/models/rnn" class="nav-item">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">🔁</div>
+                        <div>
+                            <div class="nav-title">RNN</div>
+                            <div class="nav-desc">Sequence Model</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag">RNN</span>
+                </a>
+                <a href="/models/mnist" class="nav-item">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">🔢</div>
+                        <div>
+                            <div class="nav-title">MNIST</div>
+                            <div class="nav-desc">Digit Classifier</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag">MNIST</span>
+                </a>
+                <a href="/models/resnet" class="nav-item">
+                    <div class="nav-item-left">
+                        <div class="nav-icon">🏗</div>
+                        <div>
+                            <div class="nav-title">ResNet</div>
+                            <div class="nav-desc">Residual Network</div>
+                        </div>
+                    </div>
+                    <span class="nav-tag">RESNET</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="breadcrumb">PROJECT OVERVIEW • ALL MODULES</div>
+            <div class="page-header">
+                <div>
+                    <h2>Welcome to your lab</h2>
+                    <p>Your elephant classification and neural network architectures workspace at a glance.</p>
+                </div>
+                <div class="ready-badge"><span class="dot"></span> 10 modules ready</div>
+            </div>
+
+            <!-- Hero Card -->
+            <section class="hero-card">
+                <div class="hero-left">
+                    <div class="hero-kicker">YOUR MODEL WORKSPACE</div>
+                    <h3>From simple logic to<br><span>elephant recognition.</span></h3>
+                    <p>Explore logic gates, MLP, ANN, CNN, RNN, MNIST, and ResNet architectures, inspect your dataset, and test live elephant classification.</p>
+                    <div class="hero-actions">
+                        <a href="#classifier" class="btn-primary">Explore the classifier ↗</a>
+                    </div>
+                </div>
+                <div class="orbit-ring">
+                    <div class="center-emblem">🐘</div>
+                    <div class="orbit-node node-1">01</div>
+                    <div class="orbit-node node-2">🧠</div>
+                    <div class="orbit-node node-3">📊</div>
+                </div>
+            </section>
+
+            <!-- Modules Grid -->
+            <div class="section-header">
+                <div>
+                    <span class="module-kicker">QUICK ACCESS</span>
+                    <h3>Project modules</h3>
+                </div>
+                <span class="muted-text">• 10 modules</span>
+            </div>
+
+            <div class="modules-grid" style="margin-bottom: 28px;">
+                <a href="/lab/and" class="module-card">
+                    <div class="module-icon">01</div>
+                    <span class="module-kicker">PERCEPTRON</span>
+                    <h4>AND Gate</h4>
+                    <p>Single neuron learning a linearly separable AND truth table.</p>
+                </a>
+
+                <a href="/lab/or" class="module-card">
+                    <div class="module-icon">⊙</div>
+                    <span class="module-kicker">PERCEPTRON</span>
+                    <h4>OR Gate</h4>
+                    <p>Linear decision boundary with probabilities for OR logic.</p>
+                </a>
+
+                <a href="/lab/xor" class="module-card">
+                    <div class="module-icon">⚙</div>
+                    <span class="module-kicker">MULTI-LAYER PERCEPTRON</span>
+                    <h4>XOR Gate</h4>
+                    <p>Hidden layer unlocking a non-linear solution to the XOR problem.</p>
+                </a>
+
+                <a href="/models/ann" class="module-card">
+                    <div class="module-icon">🕸</div>
+                    <span class="module-kicker">FEEDFORWARD</span>
+                    <h4>ANN Model</h4>
+                    <p>Dense multi-layer Artificial Neural Network with backpropagation.</p>
+                </a>
+
+                <a href="/models/cnn" class="module-card">
+                    <div class="module-icon">🧠</div>
+
+
+
+
